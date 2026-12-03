@@ -1,0 +1,37 @@
+# ===== [project]: a ficha técnica do pacote =====
+[project]
+name = "airline-satisfaction"              # nome do pacote (com hífen; no import usa-se underscore)
+version = "0.1.0"                          # versão semântica: MAIOR.MENOR.CORREÇÃO
+description = "<uma frase: o que o projeto prevê>"
+readme = "README.md"
+requires-python = ">=3.13"                 # a versão mínima de Python (tens a 3.13)
+authors = [{ name = "<Adailton Cunha da Silva>" }]
+dependencies = [                           # o que o projeto PRECISA para correr (a "receita")
+    "pandas>=3.1",
+    "scikit-learn>=1.9",
+    "matplotlib>=3.11",
+    "seaborn>=0.13",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=9.2", "ruff>=0.17"]        # só para quem DESENVOLVE (o utilizador final não precisa)
+
+# ===== [build-system]: como instalar o pacote =====
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]                            # "o meu código está dentro de src/"
+
+# ===== Configuração das ferramentas =====
+[tool.ruff]
+line-length = 100        # comprimento máximo de uma linha de código
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]        # E/F=erros, I=ordem dos imports, B=bugs comuns, UP=sintaxe moderna
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]                      # onde o pytest procura os testes
+pythonpath = ["src"]
