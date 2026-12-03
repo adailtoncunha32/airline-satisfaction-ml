@@ -9,9 +9,9 @@ from pathlib import Path
 ROOT_DIR = Path(__file__).resolve().parents[2]
 
 DATA_DIR = ROOT_DIR / "data"
-RAW_DIR = DATA_DIR / "raw"              # dados originais (só leitura)
+RAW_DIR = DATA_DIR / "raw"  # dados originais (só leitura)
 PROCESSED_DIR = DATA_DIR / "processed"  # dados limpos gerados pelo código
-MODELS_DIR = ROOT_DIR / "models"        # modelos treinados (.joblib)
+MODELS_DIR = ROOT_DIR / "models"  # modelos treinados (.joblib)
 FIGURES_DIR = ROOT_DIR / "reports" / "figures"  # gráficos para o relatório
 
 TRAIN_FILE = RAW_DIR / "train.csv"
