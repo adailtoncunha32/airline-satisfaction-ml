@@ -111,7 +111,7 @@ def run_training() -> None:
 
     best_name = results["modelo"].iloc[results["f1"].to_numpy().argmax()]
     config.MODELS_DIR.mkdir(parents=True, exist_ok=True)
-    
+
     joblib.dump(candidates[best_name], config.BEST_MODEL_FILE)
     logger.info("Melhor modelo: %s → guardado em %s", best_name, config.BEST_MODEL_FILE.name)
 
