@@ -3,7 +3,7 @@
 import pandas as pd
 
 from airline_satisfaction import config
-from airline_satisfaction.features import build_preprocessor, clean, split_xy
+from airline_satisfaction.features import add_features, build_preprocessor, clean, split_xy
 
 
 def make_sample() -> pd.DataFrame:
@@ -63,3 +63,15 @@ def test_preprocessor_produz_dataframe_sem_nulos():
     # 4. VERIFICAR
     assert isinstance(resultado, pd.DataFrame)  # é uma tabela pandas?
     assert resultado.isna().sum().sum() == 0  # ⬅️ TU: não tem valores em falta?
+
+
+def test_add_features_media_servico_ignora_zeros():
+    df = pd.DataFrame({col: [4] for col in config.SERVICE_COLUMNS})
+    df.loc[0, config.SERVICE_COLUMNS[0]] = 0  # um serviço "não aplicável"
+    df[config.DEPARTURE_DELAY] = [30]
+    df[config.ARRIVAL_DELAY] = [10]
+
+    result = add_features(df)
+
+    assert result["Service Mean"].iloc[0] == 4  # o 0 não pode baixar a média
+    assert result["Delay Recovered"].iloc[0] == 20

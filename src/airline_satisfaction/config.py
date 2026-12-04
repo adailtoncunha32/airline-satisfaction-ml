@@ -42,3 +42,25 @@ CLASS_ORDER = [["Eco", "Eco Plus", "Business"]]  # do mais baixo para o mais alt
 # Imputação: Arrival Delay em falta recebe o Departure Delay do mesmo voo (correlação ~0,96)
 DEPARTURE_DELAY = "Departure Delay in Minutes"
 ARRIVAL_DELAY = "Arrival Delay in Minutes"
+
+# Notas de serviço (escala 1-5; 0 = não aplicável)
+SERVICE_COLUMNS = [
+    "Inflight wifi service",
+    "Departure/Arrival time convenient",
+    "Ease of Online booking",
+    "Gate location",
+    "Food and drink",
+    "Online boarding",
+    "Seat comfort",
+    "Inflight entertainment",
+    "On-board service",
+    "Leg room service",
+    "Baggage handling",
+    "Checkin service",
+    "Inflight service",
+    "Cleanliness",
+]
+
+# Divisão dos dados (70% treino / 15% validação / 15% teste)
+VAL_SIZE = 0.15
+TEST_SIZE = 0.15
