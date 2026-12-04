@@ -47,6 +47,13 @@ def load_test() -> pd.DataFrame:
     return load_csv(config.TEST_FILE)
 
 
+def load_all() -> pd.DataFrame:
+    """Junta o treino e o teste do Kaggle num só conjunto (será redividido 70/15/15)."""
+    df = pd.concat([load_train(), load_test()], ignore_index=True)
+    logger.info("Conjunto completo: %d linhas", len(df))
+    return df
+
+
 if __name__ == "__main__":
     logging.basicConfig(
         level=logging.INFO, format="%(asctime)s | %(levelname)s | %(name)s | %(message)s"

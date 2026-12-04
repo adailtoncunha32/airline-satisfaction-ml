@@ -64,3 +64,11 @@ SERVICE_COLUMNS = [
 # Divisão dos dados (70% treino / 15% validação / 15% teste)
 VAL_SIZE = 0.15
 TEST_SIZE = 0.15
+
+# --------------------------------------------------------------------------
+# Modelação
+# --------------------------------------------------------------------------
+CV_FOLDS = 5  # validação cruzada estratificada em 5 partes
+SCORING = "f1"  # métrica usada para escolher os hiperparâmetros
+N_ITER = 8  # combinações testadas na busca aleatória do Random Forest
+BEST_MODEL_FILE = MODELS_DIR / "melhor_modelo.joblib"
