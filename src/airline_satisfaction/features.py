@@ -2,6 +2,7 @@
 
 import logging
 
+import numpy as np
 import pandas as pd
 from sklearn.compose import ColumnTransformer
 from sklearn.preprocessing import OneHotEncoder, OrdinalEncoder, StandardScaler
@@ -49,3 +50,13 @@ def build_preprocessor(numeric_columns: list[str]) -> ColumnTransformer:
     )
     preprocessor.set_output(transform="pandas")
     return preprocessor
+
+
+def add_features(df: pd.DataFrame) -> pd.DataFrame:
+    """Cria variáveis novas a partir das existentes (sem fuga de dados: só usa a própria linha)."""
+    df = df.copy()
+    df["Delay Recovered"] = df[config.DEPARTURE_DELAY] - df[config.ARRIVAL_DELAY]
+
+    ratings = df[config.SERVICE_COLUMNS].replace(0, np.nan)  # 0 = não aplicável
+    df["Service Mean"] = ratings.mean(axis=1).fillna(0)
+    return df
