@@ -31,3 +31,14 @@ TARGET = "satisfaction"  # coluna que o modelo vai aprender a prever
 # - "Unnamed: 0": índice antigo guardado no CSV (o pandas dá-lhe este nome por não ter cabeçalho)
 # - "id": identificador único do passageiro (não diz nada sobre a satisfação)
 DROP_COLUMNS = ["Unnamed: 0", "id"]
+
+POSITIVE_CLASS = "satisfied"  # classe codificada como 1
+
+# Tipos de variáveis categóricas (decididos na EDA)
+NOMINAL_COLUMNS = ["Gender", "Customer Type", "Type of Travel"]
+ORDINAL_COLUMNS = ["Class"]
+CLASS_ORDER = [["Eco", "Eco Plus", "Business"]]  # do mais baixo para o mais alto
+
+# Imputação: Arrival Delay em falta recebe o Departure Delay do mesmo voo (correlação ~0,96)
+DEPARTURE_DELAY = "Departure Delay in Minutes"
+ARRIVAL_DELAY = "Arrival Delay in Minutes"
