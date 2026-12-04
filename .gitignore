@@ -3,4 +3,4 @@
 /models
 __pycache__
 /data
-*.egg-info/
+/reports/figures/
